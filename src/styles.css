@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Windows 11 Fluent Design 2 / Acrylic Design Tokens & Animations
+   1:1 faithfully restored from deskmemo.html
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --acrylic-bg: rgba(248, 250, 253, 0.84);
+  --acrylic-bg-solid: rgba(251, 252, 255, 0.96);
+  --acrylic-border: rgba(255, 255, 255, 0.78);
+  --acrylic-outer-stroke: rgba(15, 23, 42, 0.12);
+  --acrylic-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.2), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+  --acrylic-divider: rgba(15, 23, 42, 0.075);
+  --text-primary: #181c25;
+  --text-secondary: #5a6475;
+  --text-muted: #8b95a5;
+  --surface-hover: rgba(15, 23, 42, 0.052);
+  --surface-active: rgba(59, 130, 246, 0.12);
+  --input-bg: rgba(255, 255, 255, 0.72);
+  --popover-bg: rgba(252, 253, 255, 0.96);
+  --scrollbar-thumb: rgba(100, 116, 139, 0.28);
+  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.45);
+}
+
+html.dark {
+  color-scheme: dark;
+  --acrylic-bg: rgba(27, 31, 39, 0.84);
+  --acrylic-bg-solid: rgba(31, 36, 46, 0.96);
+  --acrylic-border: rgba(255, 255, 255, 0.12);
+  --acrylic-outer-stroke: rgba(0, 0, 0, 0.45);
+  --acrylic-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.52), 0 4px 12px -4px rgba(0, 0, 0, 0.32);
+  --acrylic-divider: rgba(255, 255, 255, 0.08);
+  --text-primary: #f1f5f9;
+  --text-secondary: #9aa5b6;
+  --text-muted: #687387;
+  --surface-hover: rgba(255, 255, 255, 0.065);
+  --surface-active: rgba(59, 130, 246, 0.22);
+  --input-bg: rgba(15, 18, 24, 0.46);
+  --popover-bg: rgba(33, 38, 48, 0.96);
+  --scrollbar-thumb: rgba(148, 163, 184, 0.24);
+  --scrollbar-thumb-hover: rgba(148, 163, 184, 0.44);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family:
+    "Noto Sans SC",
+    "Source Han Sans SC",
+    "Source Han Sans CN",
+    "思源黑体",
+    "思源黑体 CN",
+    "Noto Sans CJK SC",
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    "Segoe UI Variable",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Windows 11 Fluent Acrylic Panel */
+.fluent-acrylic {
+  background: var(--acrylic-bg);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid var(--acrylic-border);
+  box-shadow: inset 0 0 0 1px var(--acrylic-outer-stroke), var(--acrylic-shadow);
+  color: var(--text-primary);
+}
+
+.fluent-popover {
+  background: var(--popover-bg);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--acrylic-border);
+  box-shadow: 0 0 0 1px var(--acrylic-outer-stroke), 0 16px 36px -8px rgba(0, 0, 0, 0.28);
+  color: var(--text-primary);
+  animation: popIn 150ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Three-State Visual De-noising */
+#memo-panel {
+  transition:
+    opacity 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+#memo-panel.is-silent {
+  transition:
+    opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+#memo-panel.is-silent .silent-fade {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+#memo-panel.is-silent .task-scroll::-webkit-scrollbar-thumb {
+  background: transparent !important;
+}
+
+#memo-panel.is-silent .resize-grip {
+  opacity: 0 !important;
+}
+
+#memo-panel.is-passthrough {
+  box-shadow: inset 0 0 0 1px var(--acrylic-outer-stroke), var(--acrylic-shadow);
+}
+
+/* Smooth Custom Scrollbar */
+.task-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.task-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.task-scroll::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  transition: background 180ms ease;
+}
+.task-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Hidden horizontal scrollbar for group tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Checkbox Checkmark Draw Animation */
+.check-path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.is-checked .check-path {
+  stroke-dashoffset: 0;
+}
+
+/* 1.2s Anti-misclick countdown bar */
+@keyframes countdownShrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.countdown-bar {
+  transform-origin: left center;
+  animation: countdownShrink 1200ms linear forwards;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-enter {
+  animation: toastIn 180ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Drag & Drop Visual Cues */
+.task-row.dragging {
+  opacity: 0.42;
+  transform: scale(0.985);
+}
+.task-row.drag-over-top {
+  box-shadow: inset 0 2px 0 0 #3b82f6;
+}
+.task-row.drag-over-bottom {
+  box-shadow: inset 0 -2px 0 0 #3b82f6;
+}
+.group-tab.drag-target {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px #3b82f6, 0 4px 12px rgba(59, 130, 246, 0.35);
+  background: var(--surface-active) !important;
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+input,
+textarea,
+.selectable {
+  user-select: text;
+}
+
+/* Custom Fluent Range Slider */
+.fluent-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+.fluent-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #3b82f6;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+html.dark .fluent-range::-webkit-slider-thumb {
+  border-color: #1e293b;
+}
+.fluent-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #2563eb;
+}
